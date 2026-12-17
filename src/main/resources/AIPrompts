@@ -1,0 +1,49 @@
+Purpose: Implement input validation, 
+Prompt: You are a Java17 developer. We need to create input validation for emails, names, phone numbers. Use separate methods. 
+		Do not use one gigantic method for all input. Make the functions return boolean with stderr messages if needed. Do not exit or crash the program. 
+		Add comments explaining each bit of code.
+
+Purpose: Create unit tests for the Account class
+Prompt: You are a Java17 developer, creating a Bank Management System program. 
+		This program should be able to create customers, create accounts, deposit/withdraw/transfer money, view customer details, and access transaction history through a SQL database.
+		Right now, focus on writing a complete test suite for the Account class using JUnit5 and Mockito. Do not use any other testing software or programs. 
+		When applicable, use parameterized tests, @BeforeEach, @BeforeAll, @AfterEach, @AfterAll, and @Test. 
+		Also make sure to include Mockito elements such as Mock and InjectMocks. Consider all possible inputs that a user might put in.
+		
+Purpose: Create unit tests for the Customer class
+Prompt: You are a Java17 developer. You are tasked with writing test cases for a Banking Management System using JUnit5 and Mockito. 
+		Currently, you are focusing on writing tests for the Customer class. Customers have a name, email, phone, and id. 
+		Make sure tests including all manners of input are included and make sure to test each function rigorously with no possible edge case left out. 
+		Use JUnit5 and Mockito, including @AfterAll, @BeforeAll, @BeforeEach, @AfterEach, @Test, @Mock, @InjectMock, 
+		and usage of parameterized tests or any other JUnit and Mockito methods as needed. Do not use any other testing software or programs. 
+		Just write the sample file, there's no need to create an actual test file.
+		
+Purpose: Create unit tests for the Transaction class
+Prompt: You are a Java17 developer. You are tasked with writing test cases for a Banking Management System using JUnit5 and Mockito. 
+		Currently, you are focusing on writing tests for the Transaction class. 
+		Transactions have an id, account number, transactionType which is either DEPOSIT, WITHDRAWAL, or TRANSFER,
+        an amount, an entryType that will be either CREDIT or DEBIT, a transaction reference that will be of the form "TXN-{W,D, or TFR}-{a random UUID}", 
+        and a transactionDate of the time and date at which it took place.
+		Make sure tests including all manners of input are included and make sure to test each function rigorously with no possible edge case left out. 
+		Use JUnit5 and Mockito, including @AfterAll, @BeforeAll, @BeforeEach, @AfterEach, @Test, @Mock, @InjectMock, 
+		and usage of parameterized tests or any other JUnit and Mockito methods as needed. Do not use any other testing software or programs. 
+		Just write the sample file, there's no need to create an actual test file.
+
+Purpose: Create unit tests for the InputUtility class
+Prompt: You are a Java17 developer tasked with writing unit tests for a Banking Management Systems program. In this program, user input 
+		will often be required so it's your job to make sure that input is correctly categorized as valid or invalid. 
+		Write a test suite testing all of the functions in this file. Make sure to include both valid and invalid input. Rigorously test for both obvious examples and edge cases.
+		Use no other testing software or programs besides JUnit5 and Mockito, making sure to make use of parameterized tests, 
+		@Test, @BeforeEach, @AfterEach, @AfterAll, @BeforeAll, @Mock, and @InjectMocks. Use any other method bound within JUnit5 and Mockito that's needed. 
+		Don't try to create a file, just generate the tests.
+
+Purpose: Create tests for the BankingOperations class
+Prompt: You are a Java17 developer whose purpose is to create a test suite of a Banking Management System Java program. 
+		Specifically, you are to create unit tests for the BankingOperations class for creating customers, accounts, transactions, depositing money, withdrawing money, 
+		transferring money, displaying customer details or transaction history, and checking the balance of an account. 
+		Important details to make sure to include. Make sure deposit and withdrawal amounts are positive, and ensure that there's enough money in the account for withdrawals. 
+		Ensure transfers cannot go from the same account to itself. Ensure that savings accounts hold at least $100 at all times, 
+		and test every test case involving user input, including all possible exceptions that could be thrown. You are to use JUnit5 and Mockito, 
+		with no other testing software or programs used. Use parameterized testing when possible, and make sure to use 
+		@BeforeEach, @BeforeAll, @AfterEach, @AfterAll, @Test, @Mock, @InjectMocks, and any other functionality within JUnit5 and Mockito needed. 
+		Don't try to overwrite the file, just generate the test suite.

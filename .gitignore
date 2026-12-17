@@ -1,0 +1,8 @@
+target/
+.classpath
+.project
+.settings/
+*.class
+*.log
+db.properties
+.env

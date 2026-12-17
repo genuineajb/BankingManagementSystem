@@ -16,7 +16,7 @@
 
         <file>app.log</file>
 
-        <append>true</append>
+        <append>false</append>
 
         <encoder>
             <pattern>%date %level [%thread] %logger{10} [%file:%line] - %msg%n</pattern>

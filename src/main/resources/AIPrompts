@@ -54,4 +54,31 @@ Prompt: You are a Java17 developer creating a BankingManagementSystem. Now your 
 		Make sure to distinguish between trace, debug, info, warn, and error. Be descriptive with comments but 
 		do not create very large, meaty blocks of text for them.
 		
+Purpose: How to use BigDecimal to round a value to 2 decimal points.
+Prompt: You are a Java17 developer and instructor trying to teach someone relatively new at Java how to round numbers using BigDecimal.
+		You're given an amount of type double. Explain step by step how to round that amount to 2 decimal places using BigDecimal.
+		Don't use any other method.
+		
+Purpose: Meaning of a Failed Test Case
+Prompt: You are a Java17 tester who is dealing with a test suite of unit tests made with JUnit5 and Mockito. One test case is failing
+		because it's saying an error is being swallowed instead of being propagated. Explain to someone new to reading these test error
+		outputs what that means and how to interpret the error's stack trace in the future. Go step by step.
+
+Purpose: How to include my confidential database credentials without showing them to any user
+Prompt: You are a developer looking to create a Java project, structured by Maven, in Eclipse STS. I require a connection to a local
+		database through JDBC. However, I don't want to leak my credentials. Explain how, step by step, to use my credentials locally
+		so that I can connect to my database, but not showing them publicly to any program user.
+
+Purpose: Restructuring a JDBC query
+Prompt: You are a Java17 developer using JDBC to connect to a MySQL database. Take a look at this JOIN query. Can it be optimized or changed
+		in anyway, or is it good as it is? Explain each part of your thought process and go through step by step the changes you make, and
+		why you made them. Don't change the intended results of the query or use any other dialect of SQL that's not MySQL.
+
+Purpose: Identifying Code Smell in my InputUtility class
+Prompt: Context: Java17. The method validates user input.
+		Refactoring: Apply Extract method to the input parsing only.
+		Invariants: Keep the signature of readInt() the same and make sure the results are identical.
+		Scope: Don't touch any of the logger statements or comments.
+		Presentation: Show the new method, and then line by line, explain each change made in one line.
+		
 		

@@ -68,10 +68,10 @@ public class InputUtility {
     		String line = scanner.nextLine().trim();
     		try {
     			double amount = Double.valueOf(line);
-    			if (amount > 0) {
+    			if (amount > 0 && amount <= Double.MAX_VALUE) {
     				return amount;
     			}
-    			System.out.println("Amount must be greater than 0");
+    			System.out.println("Amount must be greater than 0 and less than infinity");
     		} catch (NumberFormatException | NullPointerException e) {
     			System.out.println("Please enter a valid decimal amount");
     		} 
@@ -129,6 +129,11 @@ public class InputUtility {
     		System.err.println("Email cannot be empty.");
     		return false;
     	}
+    	
+    	if (trimmedEmail.length() > 100) {
+    		System.err.println("Email must be 100 characters or less");
+    		return false;
+    	}
 
     	if (!EMAIL_PATTERN.matcher(trimmedEmail).matches()) {
     		System.err.println("Invalid email format.");
@@ -158,6 +163,11 @@ public class InputUtility {
             System.err.println("Name must contain at least two characters.");
             return false;
         }
+        
+        if (trimmedName.length() > 100) {
+        	System.err.println("Name must be 100 characters or less.");
+        	return false;
+        }
 
         if (!NAME_PATTERN.matcher(trimmedName).matches()) {
             System.err.println("Name contains invalid characters.");
@@ -181,7 +191,7 @@ public class InputUtility {
             System.err.println("Phone number cannot be empty.");
             return false;
         }
-
+        
         // Count only digits so formatting characters do not affect the length.
         long digitCount = trimmedPhone.chars()
                 .filter(Character::isDigit)

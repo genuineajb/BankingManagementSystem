@@ -10,8 +10,8 @@ import org.junit.platform.suite.api.SuiteDisplayName;
 @SuiteDisplayName("MyTestSuite")
 @SelectClasses({
     AccountTest.class,
-    //CustomerTest.class,
-    //TransactionTest.class,
+    CustomerTest.class,
+    TransactionTest.class,
     InputUtilityTest.class,
     BankingOperationsTest.class
 })

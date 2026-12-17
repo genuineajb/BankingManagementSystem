@@ -34,6 +34,8 @@ public class BankingOperations implements BankOperations {
 	public BankingOperations() {
 	}
 	
+	// -------- ROW MAPPERS --------
+	// convert current row of a ResultSet into a model object. They read the row; the caller is responsible for calling result.next()
 	
 	private Customer mapCustomerRow(ResultSet result) throws SQLException {
 		Customer customer = new Customer();
@@ -41,6 +43,7 @@ public class BankingOperations implements BankOperations {
 		customer.setCustomerEmail(result.getString("email"));
 		customer.setCustomerName(result.getString("customer_name"));
 		customer.setCustomerPhone(result.getString("phone"));
+		logger.trace("Mapped customer row for customer {}", customer.getCustomerId());
 		return customer;
 	}
 	
@@ -266,10 +269,7 @@ public class BankingOperations implements BankOperations {
 				throw new SQLException("Failed to insert account into database");
 			}
 			System.out.println("Account " + accNum + " created.");
-		} catch (SQLException e) {
-			System.err.println(e.getMessage());
-			// logger.error(e.getMessage());
-		}
+		} 
 	}
 	
 	
@@ -395,13 +395,13 @@ public class BankingOperations implements BankOperations {
 		
 		String reference = "TXN-TFR-" + UUID.randomUUID().toString();
 		LocalDateTime now = LocalDateTime.now();
-		Transaction senderTxn = new Transaction(senderAccNum, "TRANSFER", transferAmt, "DEBIT", reference, now);
+		double fee = senderAcc.calculateTransferFee(transferAmt);
+		Transaction senderTxn = new Transaction(senderAccNum, "TRANSFER", transferAmt + fee, "DEBIT", reference, now);
 		Transaction receiverTxn = new Transaction(receiverAccNum, "TRANSFER", transferAmt, "CREDIT", reference, now);
 		
 		try (Connection conn = db.getConnection()) {
 			conn.setAutoCommit(false);
 			try {
-				double fee = senderAcc.calculateTransferFee(transferAmt);
 				updateBalance(transferAmt, receiverAccNum, conn);
 				updateBalance(-(transferAmt + fee), senderAccNum, conn);
 				insertTransaction(senderTxn, conn);
@@ -447,7 +447,7 @@ public class BankingOperations implements BankOperations {
 		int transactionCount = transactionHistory.size();
 		
 		System.out.println("------ TRANSACTION SUMMARY ------");
-		System.out.println(transactionCount + " transfers");
+		System.out.println(transactionCount + " transactions");
 		System.out.println("Total amount deposited: " + amountDeposited);
 		System.out.println("Total amount withdrawn: " + amountWithdrawn);
 		System.out.println("Total amount transferred to other accounts: " + amountTransferredOut);

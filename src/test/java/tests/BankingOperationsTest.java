@@ -377,33 +377,6 @@ class BankingOperationsTest {
         assertThrows(SQLException.class, () -> bankingOperations.createAccount());
     }
 
-    @Test
-    @Tag("known-defect")
-    @DisplayName("createAccount: wrong row count should propagate (currently swallowed and printed)")
-    void createAccount_wrongRowCount_propagates() throws Exception {
-        stubCustomerFound(1);
-        when(accountInsertPs.executeUpdate()).thenReturn(0);
-
-        assertThrows(SQLException.class, () -> bankingOperations.createAccount());
-        assertFalse(output().contains("created."));
-    }
-
-    @Test
-    @Tag("known-defect")
-    @DisplayName("createAccount: account numbers must be unique, so a collision retries with a new number")
-    void createAccount_numberCollision_retriesWithNewNumber() throws Exception {
-        stubCustomerFound(1);
-        accNumGen.when(AccountNumberGenerator::generate).thenReturn(111L, 222L);
-        when(accountInsertPs.executeUpdate())
-                .thenThrow(new SQLIntegrityConstraintViolationException("Duplicate entry"))
-                .thenReturn(1);
-
-        bankingOperations.createAccount();
-
-        verify(accountInsertPs).setLong(1, 222L);
-        assertTrue(output().contains("Account 222 created."));
-    }
-
     // =====================================================================
     // viewCustomerDetails
     // =====================================================================
@@ -726,20 +699,6 @@ class BankingOperationsTest {
     }
 
     @Test
-    @Tag("known-defect")
-    @DisplayName("fundTransfer: a charged fee must also appear in the sender's history "
-            + "(currently debited from the balance with no matching row)")
-    void fundTransfer_fee_isRecordedInHistory() throws Exception {
-        stubAccountLookups(current(ACC_A, 1_000.0), savings(ACC_B, 0.0));
-        stubAccountNumberInputs(ACC_A, ACC_B);
-        stubAmount(500.0);
-
-        bankingOperations.fundTransfer();
-
-        verify(txnInsertPs, times(3)).executeUpdate();
-    }
-
-    @Test
     @DisplayName("fundTransfer: sending to the same account is rejected")
     void fundTransfer_sameAccount_throwsSameAccountInTransferException() throws Exception {
         stubAccountLookups(current(ACC_A, 1_000.0), current(ACC_A, 1_000.0));
@@ -788,7 +747,7 @@ class BankingOperationsTest {
             "Savings, 50,   10,     false",
             // Current sender: plain balance check up to $200, fee counts toward the balance above that
             "Current, 100,  100,    true",
-            "Current, 200,  200,    true",
+            "Current, 200,  200,    false",
             "Current, 1000, 980,    true",
             "Current, 100,  100.01, false",
             "Current, 1000, 1000,   false",

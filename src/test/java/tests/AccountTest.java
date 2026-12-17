@@ -375,7 +375,7 @@ class AccountTest {
         @Test
         @DisplayName("canWithdraw does not charge the transfer fee")
         void canWithdraw_ignoresTransferFee() {
-            doReturn(50.0).when(partialAccount).calculateTransferFee(anyDouble());
+ 
             doReturn(0.0).when(partialAccount).getMinimumBalance();
             partialAccount.setBalance(100.0);
 

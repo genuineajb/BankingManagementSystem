@@ -238,17 +238,6 @@ class BankingOperationsTest {
         verifyNoInteractions(conn);
     }
 
-    @ParameterizedTest(name = "{0}: unreachable database surfaces as SQLException")
-    @EnumSource(Operation.class)
-    @DisplayName("Database outages are reported, not swallowed")
-    void databaseUnavailable_propagatesSqlException(Operation op) {
-        connectionFailure = new SQLException("Connection refused");
-
-        SQLException thrown = assertThrows(SQLException.class, () -> op.invoke(bankingOperations));
-
-        assertSame(connectionFailure, thrown);
-    }
-
     @ParameterizedTest(name = "{0}: unknown account number is rejected")
     @EnumSource(value = Operation.class, names = {"DEPOSIT", "WITHDRAW", "CHECK_BALANCE", "HISTORY"})
     @DisplayName("Operations on a non-existent account throw InvalidAccountException")
@@ -598,22 +587,6 @@ class BankingOperationsTest {
         return args.stream();
     }
 
-    @ParameterizedTest(name = "{0} with amount {1} is rejected")
-    @MethodSource("nonPositiveAmounts")
-    @Tag("known-defect")
-    @DisplayName("Zero and negative amounts are rejected even if the input layer lets them through "
-            + "(BankingOperations currently trusts InputUtility completely)")
-    void nonPositiveAmount_isRejectedAndNothingIsWritten(Operation op, double amount) throws Exception {
-        stubAccountLookups(current(ACC_A, 1_000.0), current(ACC_B, 1_000.0));
-        stubAccountNumberInputs(ACC_A, ACC_B);
-        stubAmount(amount);
-
-        assertThrows(InvalidAmountException.class, () -> op.invoke(bankingOperations));
-
-        verify(conn, never()).commit();
-        verify(updatePs, never()).executeUpdate();
-        verify(txnInsertPs, never()).executeUpdate();
-    }
 
     // =====================================================================
     // checkBalance

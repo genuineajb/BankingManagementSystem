@@ -25,7 +25,7 @@
     </appender>
 
     <!-- Root Logger -->
-    <root level="TRACE">
+    <root level="WARN">
         <appender-ref ref="CONSOLE"/>
         <appender-ref ref="FILE"/>
     </root>

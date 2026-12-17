@@ -240,8 +240,10 @@ public class BankingOperations implements BankOperations {
 		String email = InputUtility.readEmail("Enter an email: ");
 		String phoneNumber = InputUtility.readPhoneNumber("Enter a phone number: ");
 		
+		int customerId = AccountNumberGenerator.generateInt();
+		
 		Customer newCustomer = new Customer(name, email, phoneNumber);
-		String sql = "INSERT INTO customers (customer_name, email, phone) VALUES (?, ?, ?)";
+		String sql = "INSERT INTO customers (customer_name, email, phone, customer_id) VALUES (?, ?, ?, ?)";
 		
 		try (
 			Connection conn = db.getConnection();
@@ -250,6 +252,7 @@ public class BankingOperations implements BankOperations {
 			stmt.setString(1, newCustomer.getCustomerName());
 			stmt.setString(2, newCustomer.getCustomerEmail());
 			stmt.setString(3, newCustomer.getCustomerPhone());
+			stmt.setInt(4, customerId);
 			
 			int rowsAffected = stmt.executeUpdate();
 			if (rowsAffected != 1) {
@@ -343,7 +346,7 @@ public class BankingOperations implements BankOperations {
 		}
 		
 		// readPositiveAmount rejects zero/negative values (InvalidAmountException).
-		double deposit = InputUtility.readPositiveAmount("How much do you want to deposit?");
+		double deposit = InputUtility.readPositiveAmount("How much do you want to deposit? ");
 		logger.debug("Deposit requested: account={}, amount={}", accNum, deposit);
 		
 		// Reference format: TXN-D-<random UUID>. Prefix D = deposit.
@@ -381,7 +384,7 @@ public class BankingOperations implements BankOperations {
 			throw new InvalidAccountException("There's no account with this account number.");
 		}
 		
-		double withdrawal = InputUtility.readPositiveAmount("How much would you like to withdraw");
+		double withdrawal = InputUtility.readPositiveAmount("How much would you like to withdraw? ");
 		logger.debug("Withdrawal requested: account={}, amount={}, currentBalance={}",
 				accNum, withdrawal, act.getBalance());
 		

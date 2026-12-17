@@ -31,6 +31,10 @@ public class InputUtility {
         		} catch (NumberFormatException e) {
         			System.out.println("Please enter a valid whole number");
         		}
+    		} else if (line == null) {
+    			System.err.println("Input was null. Please enter a valid whole number.");
+    		} else {
+    			System.err.println("Input cannot be blank or have just spaces");
     		}
     	}
     }
@@ -57,6 +61,10 @@ public class InputUtility {
         		} catch (NumberFormatException e) {
         			System.out.println("Please enter a valid number");
         		}
+    		} else if (line == null) {
+    			System.err.println("Input cannot be null. Please enter a valid number");
+    		} else {
+    			System.err.println("Input cannot be blank or have just spaces");
     		}
     	}
     }

@@ -48,4 +48,10 @@ Prompt: You are a Java17 developer whose purpose is to create a test suite of a 
 		@BeforeEach, @BeforeAll, @AfterEach, @AfterAll, @Test, @Mock, @InjectMocks, and any other functionality within JUnit5 and Mockito needed. 
 		Don't try to overwrite the file, just generate the test suite.
 		
+Purpose: Generate comments and logging statements to improve code readability and context.
+Prompt: You are a Java17 developer creating a BankingManagementSystem. Now your goal is to provide context and understanding for those reading the code. 
+		Insert logging statements and comments that provide useful context for those reading this code. 
+		Make sure to distinguish between trace, debug, info, warn, and error. Be descriptive with comments but 
+		do not create very large, meaty blocks of text for them.
+		
 		

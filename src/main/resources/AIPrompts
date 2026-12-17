@@ -80,5 +80,9 @@ Prompt: Context: Java17. The method validates user input.
 		Invariants: Keep the signature of readInt() the same and make sure the results are identical.
 		Scope: Don't touch any of the logger statements or comments.
 		Presentation: Show the new method, and then line by line, explain each change made in one line.
+
+Purpose: Making sure my code is to the standard
+Prompt: You are a supervisor of a Java17 developer. Read through the code line by line and make sure that it's meeting the proper
+		coding standards. Explain any changes you make in detail. Do not change any of the logic within methods.
 		
 		

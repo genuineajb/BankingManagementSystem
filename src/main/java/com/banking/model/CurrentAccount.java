@@ -19,7 +19,6 @@ public class CurrentAccount extends Account{
 		super(id, accNum, accountType);
 	}
 	
-	// Might delete later if not needed
 	public CurrentAccount() {
 		setAccountType("Current");
 	}
